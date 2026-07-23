@@ -1,42 +1,42 @@
-import { ReactNode } from "react";
+import { ReactNode, RefObject } from "react";
 import clsx from "clsx";
 
 type SectionSize = "sm" | "md" | "lg";
-type BackgroundType = "light-primary" | "light-secondary" | "dark-primary" | "dark-secondary"
-
-type SectionContextType = {
-  size: SectionSize;
-  backgroundType: BackgroundType
-}
+type BackgroundType = "light-primary" | "light-secondary" | "dark-primary"
 
 type PropsType = {
-  size?: SectionSize;
-  backgroundType: BackgroundType;
-  children: ReactNode;
+  size?: SectionSize,
+  layout?: "default" | "centered",
+  backgroundType: BackgroundType,
+  sectionRef?: RefObject<HTMLElement | null>;
+  children: ReactNode
 }
 
-export default function Section({ children, size, backgroundType }: PropsType) {
+export default function Section({ size, layout, backgroundType, sectionRef, children }: PropsType) {
   const backgroundStyles = {
-    "light-primary": "bg-gradient-to-r from-orange-50 to-white",
-    "light-secondary": "bg-secondary-light",
-    "dark-primary": "bg-gradient-to-r from-zinc-950 to-orange-950",
-    "dark-secondary": "bg-gradient-to-r from-zinc-950 to-zinc-800",
+    "light-primary": "bg-bg-primary-light",
+    "light-secondary": "bg-bg-secondary-light",
+    "dark-primary": "bg-bg-primary-dark",
   } satisfies Record<BackgroundType, string>;
 
   const containerStyles = {
-    "sm": "max-w-[800px] bg-red-500",
-    "md": "max-w-[1000px] bg-blue-500",
-    "lg": "max-w-[1200px] bg-green-500",
+    "sm": "max-w-[800px]",
+    "md": "max-w-[1000px]",
+    "lg": "max-w-[1200px]",
   } satisfies Record<SectionSize, string>;
 
   return (
-    <section className={clsx(
-      backgroundStyles[backgroundType],
-      "py-[90px] w-screen"
-    )}>
+    <section
+      ref={sectionRef}
+      className={clsx(
+        backgroundStyles[backgroundType],
+        "py-[90px] w-screen"
+      )}
+    >
       <div className={clsx(
-        containerStyles[size ?? "lg"],
-        "px-[15px] mx-auto md:px-[30px]",
+          containerStyles[size ?? "lg"],
+          layout === "centered" && "items-center",
+          "flex flex-col px-[15px] mx-auto md:px-[30px]",
       )}>
         {children}
       </div>

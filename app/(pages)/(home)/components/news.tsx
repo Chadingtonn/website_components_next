@@ -6,6 +6,9 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import clsx from "clsx";
 import NewsCard from "@/app/(pages)/(home)/components/news-card";
+import Section from "@/app/components/section/section";
+import SectionHeading from "@/app/components/section/section-heading";
+import SectionTitle from "@/app/components/section/section-title";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,20 +39,24 @@ export default function News() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className={"section_wrapper overflow-hidden"}
+    <Section
+      sectionRef={sectionRef}
+      backgroundType={"light-secondary"}
     >
-      <div className={"section_lg"}>
-        <div className={clsx(
-          "grid grid-cols-1 gap-6",
-          "md:grid-cols-2 lg:grid-cols-3"
-        )}>
-          <NewsCard />
-          <NewsCard />
-          <NewsCard />
-        </div>
+      <SectionHeading>
+        {"Field notes"}
+      </SectionHeading>
+      <SectionTitle color={"dark"}>
+        {"Dipsatches from the Summit"}
+      </SectionTitle>
+      <div className={clsx(
+        "grid grid-cols-1 gap-6 mt-12",
+        "md:grid-cols-2 lg:grid-cols-3"
+      )}>
+        <NewsCard />
+        <NewsCard />
+        <NewsCard />
       </div>
-    </section>
+    </Section>
   );
 }

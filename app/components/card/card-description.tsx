@@ -7,6 +7,6 @@ type PropsType = {
 
 export default function CardDescription({ children, lineClamp }: PropsType) {
   return (
-    <p className={`text-card-description text-dark-accent line-clamp-${lineClamp ?? 2}`}>{children}</p>
+    <p className={`text-card-description text-text-dark-accent line-clamp-${lineClamp ?? 2}`}>{children}</p>
   );
 }

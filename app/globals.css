@@ -3,11 +3,13 @@
 @theme {
   --color-primary: #ED851D;
   --color-border: #e0e0e0;
-  --color-dark-default: #1F1F1F;
-  --color-dark-accent: #666666;
-  --color-primary-light: #FAFAFA;
-  --color-secondary-light: #F0F0F04D;
-  --color-primary-dark: #212121;
+  --color-text-dark-default: #1F1F1F;
+  --color-text-dark-accent: #666666;
+  --color-text-light-default: #F5F5F5B2;
+  --color-text-white: #FFFFFF;
+  --color-bg-primary-light: #FAFAFA;
+  --color-bg-secondary-light: #F0F0F04D;
+  --color-bg-primary-dark: #212121;
 
   --text-card-heading: 12px;
   --text-card-title: 20px;
@@ -18,7 +20,7 @@
 
 @layer base {
   body {
-    @apply bg-primary-light text-white overflow-x-hidden
+    @apply bg-bg-primary-light text-white overflow-x-hidden
   }
 
   p {
@@ -31,6 +33,10 @@
 
   h2 {
     @apply leading-[120%]
+  }
+
+  a {
+    @apply leading-[150%]
   }
 }
 

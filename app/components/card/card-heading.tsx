@@ -6,6 +6,6 @@ type PropsType = {
 
 export default function CardHeading({ children }: PropsType) {
   return (
-    <p className={"text-card-heading text-dark-accent"}>{children}</p>
+    <p className={"text-card-heading text-text-dark-accent"}>{children}</p>
   );
 }

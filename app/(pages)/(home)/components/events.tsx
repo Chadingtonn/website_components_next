@@ -5,6 +5,9 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import EventCard from "@/app/(pages)/(home)/components/event-card";
+import Section from "@/app/components/section/section";
+import SectionHeading from "@/app/components/section/section-heading";
+import SectionTitle from "@/app/components/section/section-title";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,17 +39,21 @@ export default function Events() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className={"section_wrapper mt-240 overflow-hidden"}
+    <Section
+      sectionRef={sectionRef}
+      backgroundType={"light-primary"}
     >
-      <div className={"section_lg"}>
-        <div className={"flex flex-col gap-6"}>
-          <EventCard />
-          <EventCard />
-          <EventCard />
-        </div>
+      <SectionHeading>
+        {"Upcoming"}
+      </SectionHeading>
+      <SectionTitle color={"dark"}>
+        {"Events from the Licensing Range"}
+      </SectionTitle>
+      <div className={"flex flex-col gap-6 mt-12"}>
+        <EventCard />
+        <EventCard />
+        <EventCard />
       </div>
-    </section>
+    </Section>
   );
 }
