@@ -30,7 +30,7 @@ export default function TrainingCard() {
           showcasing the best methodology for preparing for expert renewal.
         </CardDescription>
       </CardContent>
-      <CardAction className={"p-[24px] flex flex-col gap-6 justify-center items-center bg-primary-light border-1 border-border"}>
+      <CardAction className={"p-[24px] flex flex-col gap-6 justify-center items-center bg-bg-primary-light border-1 border-border"}>
         <div className={"gap-[6px] flex-center flex-col"}>
           <p className={"text-dark-accent text-[12px]"}>
             Price starting from
@@ -42,7 +42,7 @@ export default function TrainingCard() {
             PLN
           </p>
         </div>
-        <button className={"bg-primary-dark rounded-md w-[160px] h-[36px] flex-center gap-2"}>
+        <button className={"bg-bg-primary-dark rounded-md w-[160px] h-[36px] flex-center gap-2"}>
           <p className={"text-[12px]"}>Register</p>
           <img
             src={"/arrow.svg"}

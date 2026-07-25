@@ -40,6 +40,7 @@ export default function News() {
 
   return (
     <Section
+      id={"news"}
       sectionRef={sectionRef}
       backgroundType={"light-secondary"}
     >

@@ -5,6 +5,7 @@ type SectionSize = "sm" | "md" | "lg";
 type BackgroundType = "light-primary" | "light-secondary" | "dark-primary"
 
 type PropsType = {
+  id: string,
   size?: SectionSize,
   layout?: "default" | "centered",
   backgroundType: BackgroundType,
@@ -12,7 +13,7 @@ type PropsType = {
   children: ReactNode
 }
 
-export default function Section({ size, layout, backgroundType, sectionRef, children }: PropsType) {
+export default function Section({ id, size, layout, backgroundType, sectionRef, children }: PropsType) {
   const backgroundStyles = {
     "light-primary": "bg-bg-primary-light",
     "light-secondary": "bg-bg-secondary-light",
@@ -27,6 +28,7 @@ export default function Section({ size, layout, backgroundType, sectionRef, chil
 
   return (
     <section
+      id={id}
       ref={sectionRef}
       className={clsx(
         backgroundStyles[backgroundType],

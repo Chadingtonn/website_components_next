@@ -3,6 +3,7 @@
 @theme {
   --color-primary: #ED851D;
   --color-border: #e0e0e0;
+  --color-border-hover: #c5c5c5;
   --color-text-dark-default: #1F1F1F;
   --color-text-dark-accent: #666666;
   --color-text-light-default: #F5F5F5B2;

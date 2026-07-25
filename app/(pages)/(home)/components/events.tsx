@@ -40,6 +40,7 @@ export default function Events() {
 
   return (
     <Section
+      id={"events"}
       sectionRef={sectionRef}
       backgroundType={"light-primary"}
     >
