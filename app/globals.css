@@ -48,11 +48,11 @@
 }
 
 @layer components {
-  .section_wrapper {
-    @apply w-screen py-[90px]
+  .text-body-light {
+    @apply text-text-light-default text-[16px]
   }
 
-  .section_lg {
-    @apply max-w-[1200px] mx-auto px-[30px]
+  .text-body-dark {
+    @apply text-text-dark-default text-[16px]
   }
 }

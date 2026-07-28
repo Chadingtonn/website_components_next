@@ -3,10 +3,12 @@ import News from "@/app/(pages)/(home)/components/news";
 import Button from "@/app/components/button/button";
 import IconButton from "@/app/components/button/icon-button";
 import ArrowIcon from "@/app/icons/arrow-icon";
+import Products from "@/app/(pages)/(home)/components/products";
 
 export default function Home() {
   return (
     <main className={"h-full w-full"}>
+      <Products />
       <Events />
       <News />
       <Button
